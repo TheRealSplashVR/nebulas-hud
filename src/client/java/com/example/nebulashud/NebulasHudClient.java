@@ -12,7 +12,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,10 +34,10 @@ public class NebulasHudClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.nebulashud.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY));
-		resetKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-			"key.nebulashud.reset", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY));
+		toggleKey = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.nebulashud.toggle", InputConstants.KEY_H, CATEGORY));
+		resetKey = KeyMappingHelper.registerKeyMapping(
+			new KeyMapping("key.nebulashud.reset", InputConstants.KEY_J, CATEGORY));
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (toggleKey.consumeClick()) enabled = !enabled;
@@ -65,7 +64,7 @@ public class NebulasHudClient implements ClientModInitializer {
 	private static void render(GuiGraphics g) {
 		Minecraft mc = Minecraft.getInstance();
 		LocalPlayer p = mc.player;
-		if (!enabled || p == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
+		if (!enabled || p == null) return;
 
 		double t = System.currentTimeMillis() / 600.0;
 
