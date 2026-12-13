@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "nebulashud",
+	"version": "${version}",
+	"name": "Nebulas Minecraft HUD",
+	"description": "A clean, animated nebula-style HUD: coords, direction, FPS, ping and session timer. Client-side only, no automation.",
+	"authors": ["Nebula"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.example.nebulashud.NebulasHudClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
