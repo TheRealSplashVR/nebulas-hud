@@ -8,7 +8,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +23,7 @@ public class PaymentEffects {
 		"paid you \\$?\\s*([0-9][0-9,]*\\.?[0-9]*)\\s*([kmbt])?(?![a-zA-Z])",
 		Pattern.CASE_INSENSITIVE);
 
+	private static final double EXPLOSION_MIN = 10_000_000;
 	private static final double BLACK_HOLE_MIN = 5_000_000;
 	private static final double GOLD_MIN = 1_000_000;
 	private static final double[] TEST_AMOUNTS = {250_000, 2_500_000, 5_000_000, 25_000_000};
@@ -108,6 +111,14 @@ public class PaymentEffects {
 
 	private static void trigger(double amount) {
 		active.add(new Effect(System.currentTimeMillis(), amount));
+		if (amount >= EXPLOSION_MIN) playExplosion();
+	}
+
+	/** Plays the vanilla explosion sound locally (only you hear it). */
+	private static void playExplosion() {
+		Minecraft mc = Minecraft.getInstance();
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.GENERIC_EXPLODE, 0.8f));
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.GENERIC_EXPLODE, 0.6f));
 	}
 
 	private static long dur(double a) {
