@@ -25,9 +25,9 @@ public class NebulasHudClient implements ClientModInitializer {
 	/** Set to true to test the welcome banner in single-player. */
 	private static final boolean ALWAYS_WELCOME = false;
 
-	private static final String TITLE = "Nebulas Minecraft HUD";
+	private static final String TITLE = "Nebulas Client";
 	private static final String WELCOME_1 = "Welcome to Donut SMP";
-	private static final String WELCOME_2 = "This is an awesome mod made by Nebula";
+	private static final String WELCOME_2 = "Thanks for using the Nebula Client! We got an huge update with a gui revamp!";
 	private static final long WELCOME_MS = 6500;
 
 	private static final String[] LABELS = {"XYZ", "Facing", "FPS", "Ping", "Session"};
