@@ -38,6 +38,8 @@ public class NebulasHudClient implements ClientModInitializer {
 		resetKey = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.nebulashud.reset", InputConstants.KEY_J, CATEGORY));
 
+		PaymentEffects.init(CATEGORY);
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (toggleKey.consumeClick()) enabled = !enabled;
 			while (resetKey.consumeClick()) sessionStartMs = System.currentTimeMillis();
